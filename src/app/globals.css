@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --citco-navy: #1B2A4A;
+  --citco-gold: #C9A84C;
+  --citco-white: #FFFFFF;
+  --citco-text: #333333;
+}
+
+body {
+  font-family: 'Inter', 'Roboto', 'Open Sans', sans-serif;
+  font-size: 14px;
+  color: var(--citco-text);
+  background-color: var(--citco-white);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-size: 18px;
+  font-weight: 600;
+}
