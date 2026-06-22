@@ -65,10 +65,10 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - **Property 11: Workflow phase state determination** — For any crystallization counts/booleans, phase states are correctly derived
     - **Validates: Requirements 10.1**
 
-- [~] 2. Checkpoint - Ensure project builds and utility tests pass
+- [x] 2. Checkpoint - Ensure project builds and utility tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 3. Shared UI components
+- [x] 3. Shared UI components
   - [x] 3.1 Implement DataTable component
     - Create `src/components/shared/DataTable.tsx`
     - Render header row with column labels and sort direction icons (visual only, non-functional clicks)
@@ -116,14 +116,14 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - Place in header area
     - _Requirements: 10.1_
 
-  - [-] 3.7 Write property tests for DataTable and FormBuilder rendering (Properties 2, 3)
+  - [x] 3.7 Write property tests for DataTable and FormBuilder rendering (Properties 2, 3)
     - **Property 2: DataTable renders one header cell per column definition** — For any valid ColumnDef array, verify exactly one header cell per column, and sortable columns have sort icons
     - **Validates: Requirements 3.1**
     - **Property 3: FormBuilder renders all configured fields** — For any valid FieldConfig array, verify one labeled input per field and exactly one submit button
     - **Validates: Requirements 3.5**
 
-- [ ] 4. State management with React Context
-  - [-] 4.1 Implement AppStateProvider and reducer
+- [x] 4. State management with React Context
+  - [x] 4.1 Implement AppStateProvider and reducer
     - Create `src/state/AppStateContext.tsx` with React Context provider
     - Implement reducer with actions: `SWITCH_WORKBOOK`, `SWITCH_TAB`, `SET_PERIOD`, `UPDATE_BLOCKER_ALLOCATION`, `SUBMIT_BLOCKER`, `APPROVE_BLOCKER`, `REJECT_BLOCKER`, `CRYSTALLIZE_BLOCKER`, `REOPEN_BLOCKER`
     - Add deal actions: `UPDATE_DEAL_ALLOCATION`, `SUBMIT_DEAL`, `APPROVE_DEAL`, `REJECT_DEAL`, `CRYSTALLIZE_DEAL`, `REOPEN_DEAL`
@@ -134,13 +134,13 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - Append audit trail entries atomically with every state change
     - _Requirements: 1.2, 1.4, 1.7, 7.8, 7.10, 7.13, 7.14, 7.15, 7.16, 8.12, 8.16, 8.18, 8.19, 9.13, 9.16, 9.18, 9.19_
 
-  - [~] 4.2 Implement navigation state logic
+  - [x] 4.2 Implement navigation state logic
     - Handle `SWITCH_WORKBOOK` to set activeWorkbookId and reset activeTab to first tab of target workbook
     - Handle `SWITCH_TAB` to update activeTabByWorkbook for current workbook
     - Derive `blockersCrystallizedCount` and `allDealsCrystallized` from entity arrays
     - _Requirements: 1.2, 1.4, 1.7, 10.1_
 
-  - [~] 4.3 Write property tests for state management (Properties 1, 7, 12, 13)
+  - [x] 4.3 Write property tests for state management (Properties 1, 7, 12, 13)
     - **Property 1: Navigation always resets to first tab** — For any workbook switch sequence, returning to a workbook always shows tab index 0
     - **Validates: Requirements 1.7**
     - **Property 7: Crystallization lock invariant** — For any crystallized entity, modification attempts leave data unchanged
@@ -150,18 +150,18 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - **Property 13: Investor allocation gated by deal crystallization** — For any state with deals not all crystallized, investor controls are disabled
     - **Validates: Requirements 10.3**
 
-- [~] 5. Checkpoint - Ensure shared components render and state management works
+- [x] 5. Checkpoint - Ensure shared components render and state management works
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 6. Application shell and navigation
-  - [~] 6.1 Implement AppLayout, NavSidebar, and HeaderBar
+- [x] 6. Application shell and navigation
+  - [x] 6.1 Implement AppLayout, NavSidebar, and HeaderBar
     - Create `src/components/layout/AppLayout.tsx` wrapping NavSidebar, HeaderBar, and WorkbookContainer
     - Create `src/components/layout/NavSidebar.tsx` listing 4 workbooks with active highlight (gold accent)
     - Display "CITCO" text branding at top of sidebar, dark navy background (#1B2A4A), white text
     - Create `src/components/layout/HeaderBar.tsx` with "CITCO" branding, "Blackstone" client identifier, and WorkflowIndicator
     - _Requirements: 1.1, 1.5, 2.1, 2.2, 2.3, 2.4, 2.6_
 
-  - [~] 6.2 Implement WorkbookContainer with tab bar navigation
+  - [x] 6.2 Implement WorkbookContainer with tab bar navigation
     - Create `src/components/layout/WorkbookContainer.tsx`
     - Render active workbook content with tab bar at bottom showing all tabs for active workbook
     - Active tab distinguished by top border or contrasting background using accent color
@@ -169,14 +169,14 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - On initial load, display first workbook (New SPV Setup) with first tab (Add New SPV Form) selected
     - _Requirements: 1.2, 1.3, 1.4, 1.5, 1.6, 3.6_
 
-  - [~] 6.3 Create root page integrating AppLayout with AppStateProvider
+  - [x] 6.3 Create root page integrating AppLayout with AppStateProvider
     - Create/update `src/app/page.tsx` to render AppLayout wrapped in AppStateProvider
     - Define workbook configurations with all tabs mapped to their components
     - Verify navigation works end-to-end: sidebar click → workbook switch → tab bar click → tab switch
     - _Requirements: 1.1, 1.6, 12.1_
 
-- [ ] 7. New SPV Setup Workbook
-  - [~] 7.1 Implement Add New SPV Form tab
+- [x] 7. New SPV Setup Workbook
+  - [x] 7.1 Implement Add New SPV Form tab
     - Create `src/components/workbooks/spv-setup/AddNewSPVForm.tsx`
     - Use FormBuilder with fields: SPV Name (text, max 100, required), SPV Type (dropdown, required), Jurisdiction (dropdown, required), Formation Date (datepicker, required), Managing Entity (text, max 100), Fund Association (dropdown, required, pre-populated with 3 Blackstone funds), Purpose Description (textarea, max 500)
     - Submit button labeled "Submit for Approval"
@@ -184,7 +184,7 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - On invalid submit: highlight empty required fields with validation messages
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6_
 
-  - [~] 7.2 Implement Approve New SPV Setup Request tab
+  - [x] 7.2 Implement Approve New SPV Setup Request tab
     - Create `src/components/workbooks/spv-setup/ApproveSPVRequest.tsx`
     - Render DataTable with pending requests: Request ID, SPV Name, SPV Type, Jurisdiction, Requested By, Request Date, Status
     - Populate with 3+ sample "Pending Approval" requests
@@ -194,7 +194,7 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - Visually distinguish Approved/Rejected rows from Pending
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6_
 
-  - [~] 7.3 Implement View Existing SPV Details tab
+  - [x] 7.3 Implement View Existing SPV Details tab
     - Create `src/components/workbooks/spv-setup/ViewSPVDetails.tsx`
     - Render ControlBar with text search/dropdown filter for Fund or Jurisdiction
     - Render DataTable with 5+ SPVs: SPV ID, SPV Name, SPV Type, Jurisdiction, Formation Date, Status, Associated Fund
@@ -202,15 +202,15 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - On row select: open DetailPanel with all SPV fields + investor list (DataTable with 3+ investors per SPV) + allocation history summary (DataTable)
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6_
 
-- [ ] 8. Blocker Allocation Workbook
-  - [~] 8.1 Implement Report Ingestion tab for Blocker Allocation
+- [x] 8. Blocker Allocation Workbook
+  - [x] 8.1 Implement Report Ingestion tab for Blocker Allocation
     - Create `src/components/workbooks/blocker/ReportIngestion.tsx`
     - Render Controls for running Trial Balance, Active P&L, and Investor Capital reports
     - Each "Run Report" button displays simulated DataTable with 5+ sample rows and appropriate columns
     - Render Client Static Data section with simulated file upload control and preview DataTable
     - _Requirements: 7.2, 7.3, 7.4_
 
-  - [~] 8.2 Implement Blocker Allocation Preparer View tab
+  - [x] 8.2 Implement Blocker Allocation Preparer View tab
     - Create `src/components/workbooks/blocker/BlockerPreparerView.tsx`
     - Render ControlBar with Allocation Period dropdown and filter by SPV/Fund/Status
     - Render DataTable listing 42 blockers: Blocker Name, Blocker Type, Underlying SPV, SLA Deadline, Allocation Status, Allocated Amount
@@ -222,7 +222,7 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - Render SLA dashboard summary: total 42, on-track, at-risk, overdue counts
     - _Requirements: 7.5, 7.6, 7.7, 7.8, 7.9, 7.10, 7.18, 10.4, 10.5, 10.6_
 
-  - [~] 8.3 Implement Blocker Allocation Approver View tab
+  - [x] 8.3 Implement Blocker Allocation Approver View tab
     - Create `src/components/workbooks/blocker/BlockerApproverView.tsx`
     - Render DataTable filtered to "Submitted" status allocations
     - On row select: display read-only allocation details with Approve and Return to Preparer buttons
@@ -231,19 +231,19 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - Crystallized allocations: read-only indicator, "Re-open" button to revert to Draft
     - _Requirements: 7.11, 7.12, 7.13, 7.14, 7.15, 7.16_
 
-  - [~] 8.4 Implement Blocker Allocation Audit Trail tab
+  - [x] 8.4 Implement Blocker Allocation Audit Trail tab
     - Create `src/components/workbooks/blocker/BlockerAuditTrail.tsx`
     - Render DataTable with columns: Timestamp, User, Blocker Name, Field Changed, Old Value, New Value, Action Type
     - Pull data from `blockerAuditTrail` state
     - _Requirements: 7.17_
 
-- [ ] 9. Deal Allocation Workbook
-  - [~] 9.1 Implement Report Ingestion tab for Deal Allocation
+- [x] 9. Deal Allocation Workbook
+  - [x] 9.1 Implement Report Ingestion tab for Deal Allocation
     - Create `src/components/workbooks/deal/ReportIngestion.tsx`
     - Same structure as blocker report ingestion: Trial Balance, Active P&L, Investor Capital reports + Client Static Data upload
     - _Requirements: 8.2, 8.3, 8.4_
 
-  - [~] 9.2 Implement Deal Allocation Preparer View tab
+  - [x] 9.2 Implement Deal Allocation Preparer View tab
     - Create `src/components/workbooks/deal/DealPreparerView.tsx`
     - Render ControlBar with Allocation Period and Fund dropdowns
     - Render DataTable with 4+ deals: Deal ID, Deal Name, Asset Class, Total Deal Size, Close Date, Allocation Status, Allocation Percentage Total
@@ -256,7 +256,7 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - Implement gating: disabled/dimmed state when blockers not all crystallized
     - _Requirements: 8.5, 8.6, 8.7, 8.8, 8.9, 8.10, 8.11, 8.12, 8.13, 8.21, 10.2_
 
-  - [~] 9.3 Implement Deal Allocation Approver View tab
+  - [x] 9.3 Implement Deal Allocation Approver View tab
     - Create `src/components/workbooks/deal/DealApproverView.tsx`
     - Render DataTable filtered to "Submitted" deal allocations
     - On row select: read-only view with Approve and Return to Preparer buttons
@@ -265,18 +265,18 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - Crystallized: read-only indicator, "Re-open" button (approver only)
     - _Requirements: 8.14, 8.15, 8.16, 8.17, 8.18, 8.19_
 
-  - [~] 9.4 Implement Deal Allocation Audit Trail tab
+  - [x] 9.4 Implement Deal Allocation Audit Trail tab
     - Create `src/components/workbooks/deal/DealAuditTrail.tsx`
     - Render DataTable with columns: Timestamp, User, Deal Name, Field Changed, Old Value, New Value, Action Type
     - _Requirements: 8.20_
 
-- [ ] 10. Investor Allocation Workbook
-  - [~] 10.1 Implement Report Ingestion tab for Investor Allocation
+- [x] 10. Investor Allocation Workbook
+  - [x] 10.1 Implement Report Ingestion tab for Investor Allocation
     - Create `src/components/workbooks/investor/ReportIngestion.tsx`
     - Same structure: Trial Balance, Active P&L, Investor Capital reports + Client Static Data upload
     - _Requirements: 9.2, 9.3, 9.4_
 
-  - [~] 10.2 Implement Investor Allocation Preparer View tab
+  - [x] 10.2 Implement Investor Allocation Preparer View tab
     - Create `src/components/workbooks/investor/InvestorPreparerView.tsx`
     - Render ControlBar with 4 dropdowns: Allocation Period, Fund, SPV, Investor Type
     - Render summary section: Total Fund Size, Total Called Capital, Total Uncalled Capital, Number of Investors (USD formatted)
@@ -290,7 +290,7 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - Implement gating: disabled/dimmed state when deals not all crystallized
     - _Requirements: 9.5, 9.6, 9.7, 9.8, 9.9, 9.10, 9.11, 9.12, 9.13, 9.21, 10.3_
 
-  - [~] 10.3 Implement Investor Allocation Approver View tab
+  - [x] 10.3 Implement Investor Allocation Approver View tab
     - Create `src/components/workbooks/investor/InvestorApproverView.tsx`
     - Render DataTable filtered to "Submitted" investor allocations
     - On row select: read-only view with Approve and Return to Preparer buttons
@@ -299,16 +299,16 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - Crystallized: read-only indicator, "Re-open" button (approver only)
     - _Requirements: 9.14, 9.15, 9.16, 9.17, 9.18, 9.19_
 
-  - [~] 10.4 Implement Investor Allocation Audit Trail tab
+  - [x] 10.4 Implement Investor Allocation Audit Trail tab
     - Create `src/components/workbooks/investor/InvestorAuditTrail.tsx`
     - Render DataTable with columns: Timestamp, User, Investor Name, Field Changed, Old Value, New Value, Action Type
     - _Requirements: 9.20_
 
-- [~] 11. Checkpoint - Ensure all workbooks render and interactions work
+- [x] 11. Checkpoint - Ensure all workbooks render and interactions work
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 12. Sample data validation and cross-workbook consistency
-  - [~] 12.1 Validate sample data realism and referential integrity
+- [x] 12. Sample data validation and cross-workbook consistency
+  - [x] 12.1 Validate sample data realism and referential integrity
     - Verify all 42 blocker entities have SLA deadlines set to future dates relative to current period
     - Verify fund names used across workbooks are consistent (Real Estate Partners X, Capital Partners VIII, Credit Partners III)
     - Verify investor names, SPV names, and deal names are consistent across all references
@@ -316,7 +316,7 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - Verify all jurisdictions are limited to: Cayman Islands, Delaware, Luxembourg, British Virgin Islands
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.7_
 
-  - [~] 12.2 Write property tests for data validation (Properties 17, 18, 19, 20)
+  - [x] 12.2 Write property tests for data validation (Properties 17, 18, 19, 20)
     - **Property 17: SPV naming convention compliance** — For any SPV in sample data, name matches allowed patterns
     - **Validates: Requirements 11.2**
     - **Property 18: Financial amounts within valid ranges** — For any amount in sample data, verify it falls within specified bounds
@@ -326,8 +326,8 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - **Property 20: Referential consistency across workbooks** — For any entity name referenced, it exists in shared data source
     - **Validates: Requirements 11.7**
 
-- [ ] 13. Responsive layout and viewport handling
-  - [~] 13.1 Implement responsive layout and mobile overlay
+- [x] 13. Responsive layout and viewport handling
+  - [x] 13.1 Implement responsive layout and mobile overlay
     - Add Tailwind responsive breakpoints: full layout at ≥1280px, compact at 1024–1279px, overlay at <1024px
     - At ≥1280px: all elements fully visible without horizontal scroll or text truncation
     - At 1024–1279px: all navigation clickable, minimum 12px font, DataTables horizontally scrollable within containers
@@ -335,7 +335,7 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - At >1920px: constrain main content to max-width 1920px centered, no horizontal scroll
     - _Requirements: 12.2, 12.3, 12.4, 12.5_
 
-- [~] 14. Final checkpoint - Ensure full application builds and all tests pass
+- [x] 14. Final checkpoint - Ensure full application builds and all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

@@ -8,7 +8,7 @@ export interface DataTableProps {
   data: Record<string, any>[];
   onRowClick?: (row: Record<string, any>, index: number) => void;
   selectedRowIndex?: number;
-  rowHighlight?: (row: Record<string, any>) => 'amber' | 'red' | null;
+  rowHighlight?: (row: Record<string, any>) => 'amber' | 'red' | 'green' | null;
 }
 
 /**
@@ -94,6 +94,8 @@ export default function DataTable({
                 rowBgClass = 'bg-amber-100';
               } else if (highlight === 'red') {
                 rowBgClass = 'bg-red-100';
+              } else if (highlight === 'green') {
+                rowBgClass = 'bg-green-100';
               }
 
               const selectedClass = isSelected
