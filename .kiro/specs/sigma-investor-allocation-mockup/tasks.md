@@ -7,7 +7,7 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
 ## Tasks
 
 - [ ] 1. Project setup, configuration, and sample data
-  - [-] 1.1 Initialize Next.js 14 project with TypeScript, Tailwind CSS, and static export
+  - [x] 1.1 Initialize Next.js 14 project with TypeScript, Tailwind CSS, and static export
     - Run `npx create-next-app@14` with TypeScript and Tailwind CSS options
     - Configure `next.config.ts` with `output: 'export'` and `images: { unoptimized: true }`
     - Set up Tailwind config with CITCO brand colors: primary dark navy (#1B2A4A), accent gold (#C9A84C), content background white, text dark gray (#333333)
@@ -16,13 +16,13 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - Configure `vitest.config.ts` with jsdom environment
     - _Requirements: 2.1, 2.2, 2.3, 2.5, 12.1_
 
-  - [~] 1.2 Create TypeScript data models and type definitions
+  - [x] 1.2 Create TypeScript data models and type definitions
     - Create `src/types/index.ts` with all interfaces: `SPV`, `BlockerEntity`, `BlockerInvestorAllocation`, `Deal`, `DealEntityAllocation`, `Investor`, `InvestorAllocationDetail`, `AllocationStatus`, `AuditEntry`, `SPVRequest`
     - Create `src/types/ui.ts` with UI interfaces: `WorkbookConfig`, `TabConfig`, `ColumnDef`, `ControlConfig`, `FieldConfig`, `ActionButton`, `DetailField`
     - Create `src/types/state.ts` with `AppState` interface and action types
     - _Requirements: 7.6, 8.6, 9.7, 11.1–11.7_
 
-  - [~] 1.3 Create sample data files with realistic Blackstone/CITCO content
+  - [-] 1.3 Create sample data files with realistic Blackstone/CITCO content
     - Create `src/data/funds.ts` with 3 Blackstone fund entries (Real Estate Partners X, Capital Partners VIII, Credit Partners III)
     - Create `src/data/spvs.ts` with 5+ SPV records following naming pattern "[Fund] SPV [N] LLC" or "[Fund] Holdings [N] Ltd"
     - Create `src/data/blockers.ts` with 42 blocker entities (14 per fund), SLA deadlines, and initial "Draft" statuses
@@ -33,7 +33,7 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - Ensure referential consistency: fund names, SPV names, and investor names match across all data files
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.7_
 
-  - [~] 1.4 Implement utility functions (allocation calculation, SLA, formatting)
+  - [-] 1.4 Implement utility functions (allocation calculation, SLA, formatting)
     - Create `src/utils/allocation.ts` with `recalculateAllocations`, `validateAllocationTotal`, `roundToTwoDecimals`
     - Create `src/utils/sla.ts` with `calculateSLAStatus`, `getBusinessDaysBetween`, `SLAStatus` type
     - Create `src/utils/format.ts` with `formatCurrency` function using `Intl.NumberFormat`

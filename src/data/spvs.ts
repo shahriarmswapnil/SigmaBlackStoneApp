@@ -1,0 +1,86 @@
+/**
+ * Sample SPV data for existing Blackstone fund structures.
+ * Follows naming convention: "[Fund Abbreviation] SPV [N] LLC" or "[Fund] Holdings [N] Ltd"
+ */
+
+import { SPV } from '../types/index';
+
+export const spvs: SPV[] = [
+  {
+    id: 'spv-001',
+    name: 'BREP X SPV 1 LLC',
+    type: 'Holding Company',
+    jurisdiction: 'Delaware',
+    formationDate: '2022-03-15',
+    managingEntity: 'CITCO Fund Services',
+    fundAssociation: 'Blackstone Real Estate Partners X',
+    purposeDescription: 'Primary holding vehicle for US real estate acquisitions under BREP X fund.',
+    status: 'Active',
+  },
+  {
+    id: 'spv-002',
+    name: 'BREP X SPV 2 LLC',
+    type: 'Blocker Entity',
+    jurisdiction: 'Cayman Islands',
+    formationDate: '2022-05-01',
+    managingEntity: 'CITCO Fund Services',
+    fundAssociation: 'Blackstone Real Estate Partners X',
+    purposeDescription: 'Blocker entity for tax-exempt and foreign investors in BREP X real estate holdings.',
+    status: 'Active',
+  },
+  {
+    id: 'spv-003',
+    name: 'BCP VIII SPV 1 LLC',
+    type: 'Holding Company',
+    jurisdiction: 'Delaware',
+    formationDate: '2021-08-20',
+    managingEntity: 'CITCO Fund Services',
+    fundAssociation: 'Blackstone Capital Partners VIII',
+    purposeDescription: 'Primary holding vehicle for US private equity portfolio companies under BCP VIII.',
+    status: 'Active',
+  },
+  {
+    id: 'spv-004',
+    name: 'BCP VIII SPV 2 LLC',
+    type: 'Co-Investment Vehicle',
+    jurisdiction: 'Luxembourg',
+    formationDate: '2021-11-10',
+    managingEntity: 'CITCO Fund Services',
+    fundAssociation: 'Blackstone Capital Partners VIII',
+    purposeDescription: 'Co-investment vehicle allowing select LPs additional exposure to BCP VIII transactions.',
+    status: 'Active',
+  },
+  {
+    id: 'spv-005',
+    name: 'BCP VIII Holdings 1 Ltd',
+    type: 'Feeder Fund',
+    jurisdiction: 'British Virgin Islands',
+    formationDate: '2021-09-05',
+    managingEntity: 'CITCO Fund Services',
+    fundAssociation: 'Blackstone Capital Partners VIII',
+    purposeDescription: 'Offshore feeder fund channeling non-US capital into BCP VIII main fund.',
+    status: 'Active',
+  },
+  {
+    id: 'spv-006',
+    name: 'BxCredit III SPV 1 LLC',
+    type: 'Holding Company',
+    jurisdiction: 'Delaware',
+    formationDate: '2023-01-12',
+    managingEntity: 'CITCO Fund Services',
+    fundAssociation: 'Blackstone Credit Partners III',
+    purposeDescription: 'Primary holding vehicle for US credit and lending positions under BxCredit III.',
+    status: 'Active',
+  },
+  {
+    id: 'spv-007',
+    name: 'BxCredit III Holdings 1 Ltd',
+    type: 'Blocker Entity',
+    jurisdiction: 'Cayman Islands',
+    formationDate: '2023-02-28',
+    managingEntity: 'CITCO Fund Services',
+    fundAssociation: 'Blackstone Credit Partners III',
+    purposeDescription: 'Offshore blocker entity for foreign investors participating in BxCredit III credit facilities.',
+    status: 'Active',
+  },
+];
