@@ -6,7 +6,7 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
 
 ## Tasks
 
-- [ ] 1. Project setup, configuration, and sample data
+- [x] 1. Project setup, configuration, and sample data
   - [x] 1.1 Initialize Next.js 14 project with TypeScript, Tailwind CSS, and static export
     - Run `npx create-next-app@14` with TypeScript and Tailwind CSS options
     - Configure `next.config.ts` with `output: 'export'` and `images: { unoptimized: true }`
@@ -22,7 +22,7 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - Create `src/types/state.ts` with `AppState` interface and action types
     - _Requirements: 7.6, 8.6, 9.7, 11.1–11.7_
 
-  - [-] 1.3 Create sample data files with realistic Blackstone/CITCO content
+  - [x] 1.3 Create sample data files with realistic Blackstone/CITCO content
     - Create `src/data/funds.ts` with 3 Blackstone fund entries (Real Estate Partners X, Capital Partners VIII, Credit Partners III)
     - Create `src/data/spvs.ts` with 5+ SPV records following naming pattern "[Fund] SPV [N] LLC" or "[Fund] Holdings [N] Ltd"
     - Create `src/data/blockers.ts` with 42 blocker entities (14 per fund), SLA deadlines, and initial "Draft" statuses
@@ -33,7 +33,7 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - Ensure referential consistency: fund names, SPV names, and investor names match across all data files
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.7_
 
-  - [-] 1.4 Implement utility functions (allocation calculation, SLA, formatting)
+  - [x] 1.4 Implement utility functions (allocation calculation, SLA, formatting)
     - Create `src/utils/allocation.ts` with `recalculateAllocations`, `validateAllocationTotal`, `roundToTwoDecimals`
     - Create `src/utils/sla.ts` with `calculateSLAStatus`, `getBusinessDaysBetween`, `SLAStatus` type
     - Create `src/utils/format.ts` with `formatCurrency` function using `Intl.NumberFormat`
@@ -41,7 +41,7 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - Create `src/utils/workflow.ts` with `determineWorkflowPhase`, `computeSummaryTotals` functions
     - _Requirements: 7.8, 7.9, 8.10, 8.11, 9.11, 9.12, 10.1, 10.5, 10.6, 11.6_
 
-  - [~] 1.5 Write property tests for utility functions (Properties 4, 5, 14, 15, 16)
+  - [x] 1.5 Write property tests for utility functions (Properties 4, 5, 14, 15, 16)
     - **Property 4: Allocation recalculation correctness** — For any non-negative totalAmount and valid percentages (0–100), verify `recalculateAllocations` produces amounts equal to `roundToTwoDecimals(totalAmount × percentage / 100)`
     - **Validates: Requirements 7.8, 8.10, 9.11**
     - **Property 5: Allocation total validation** — For any array of percentages, verify `validateAllocationTotal` returns valid:false when sum ≠ 100.00 (rounded) with correct message, valid:true when sum = 100.00
@@ -53,7 +53,7 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - **Property 16: Currency formatting correctness** — For any non-negative number, verify `formatCurrency` output starts with "$", uses comma separators, and has exactly 2 decimal digits
     - **Validates: Requirements 11.6**
 
-  - [~] 1.6 Write property tests for filtering and workflow logic (Properties 6, 8, 9, 10, 11)
+  - [x] 1.6 Write property tests for filtering and workflow logic (Properties 6, 8, 9, 10, 11)
     - **Property 6: Approver view status filtering** — For any array of mixed-status entities, filtering for approver view returns exactly those with "Submitted" status
     - **Validates: Requirements 7.11, 8.14, 9.14**
     - **Property 8: Data table filter correctness** — For any filter value, every result row matches and no matching rows are excluded
@@ -69,7 +69,7 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 3. Shared UI components
-  - [~] 3.1 Implement DataTable component
+  - [x] 3.1 Implement DataTable component
     - Create `src/components/shared/DataTable.tsx`
     - Render header row with column labels and sort direction icons (visual only, non-functional clicks)
     - Render data rows with column alignment and text formatting (currency, percentage, date, text)
@@ -78,7 +78,7 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - Style with distinct header row background, column borders, alternating row colors
     - _Requirements: 3.1, 3.2, 10.5_
 
-  - [~] 3.2 Implement InputTable component
+  - [x] 3.2 Implement InputTable component
     - Create `src/components/shared/InputTable.tsx`
     - Render editable cells with visible cell borders differentiating from DataTable
     - Implement cursor change to text-editing cursor on hover, highlighted border on focus
@@ -87,14 +87,14 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - Support `disabled` prop that renders all cells as read-only with dimmed styling
     - _Requirements: 3.3, 7.7, 8.9, 9.10_
 
-  - [~] 3.3 Implement ControlBar component
+  - [x] 3.3 Implement ControlBar component
     - Create `src/components/shared/ControlBar.tsx`
     - Render dropdowns, date pickers, and text inputs in horizontal toolbar layout
     - Support `disabled` prop to visually dim and disable all controls
     - Position above main content within each tab
     - _Requirements: 3.4, 7.5, 8.5, 9.5_
 
-  - [~] 3.4 Implement FormBuilder component
+  - [x] 3.4 Implement FormBuilder component
     - Create `src/components/shared/FormBuilder.tsx`
     - Render labeled input fields (text, dropdown, datepicker, textarea) with section groupings
     - Implement required field validation with visual indicator (asterisk) and inline error messages
@@ -102,28 +102,28 @@ This plan implements a static Next.js 14 web application simulating Sigma Comput
     - Support maxLength constraints on text inputs and textareas
     - _Requirements: 3.5, 4.1, 4.3, 4.5_
 
-  - [~] 3.5 Implement DetailPanel component
+  - [x] 3.5 Implement DetailPanel component
     - Create `src/components/shared/DetailPanel.tsx`
     - Render as slide-out or inline panel with title, field labels/values, and close button
     - Support action buttons (Approve, Reject, Return to Preparer) with variant styling
     - Support `requiresComment` on action buttons to show comment field before confirming
     - _Requirements: 5.3, 6.4, 7.12_
 
-  - [~] 3.6 Implement WorkflowIndicator component
+  - [x] 3.6 Implement WorkflowIndicator component
     - Create `src/components/shared/WorkflowIndicator.tsx`
     - Three-phase horizontal indicator: Blockers (X/42 crystallized) → Deals → Investors
     - Each phase shows "Not Started", "In Progress", or "Complete" with appropriate styling
     - Place in header area
     - _Requirements: 10.1_
 
-  - [~] 3.7 Write property tests for DataTable and FormBuilder rendering (Properties 2, 3)
+  - [-] 3.7 Write property tests for DataTable and FormBuilder rendering (Properties 2, 3)
     - **Property 2: DataTable renders one header cell per column definition** — For any valid ColumnDef array, verify exactly one header cell per column, and sortable columns have sort icons
     - **Validates: Requirements 3.1**
     - **Property 3: FormBuilder renders all configured fields** — For any valid FieldConfig array, verify one labeled input per field and exactly one submit button
     - **Validates: Requirements 3.5**
 
 - [ ] 4. State management with React Context
-  - [~] 4.1 Implement AppStateProvider and reducer
+  - [-] 4.1 Implement AppStateProvider and reducer
     - Create `src/state/AppStateContext.tsx` with React Context provider
     - Implement reducer with actions: `SWITCH_WORKBOOK`, `SWITCH_TAB`, `SET_PERIOD`, `UPDATE_BLOCKER_ALLOCATION`, `SUBMIT_BLOCKER`, `APPROVE_BLOCKER`, `REJECT_BLOCKER`, `CRYSTALLIZE_BLOCKER`, `REOPEN_BLOCKER`
     - Add deal actions: `UPDATE_DEAL_ALLOCATION`, `SUBMIT_DEAL`, `APPROVE_DEAL`, `REJECT_DEAL`, `CRYSTALLIZE_DEAL`, `REOPEN_DEAL`

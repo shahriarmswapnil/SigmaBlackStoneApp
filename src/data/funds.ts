@@ -19,7 +19,7 @@ export const funds: Fund[] = [
     abbreviation: 'BREP X',
     assetClass: 'Real Estate',
     vintage: 2022,
-    totalSize: 30_400_000_000,
+    totalSize: 30_000_000_000,
   },
   {
     id: 'fund-002',

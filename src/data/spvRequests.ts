@@ -1,0 +1,75 @@
+/**
+ * Sample SPV setup requests in various approval states.
+ * At least 3 pending requests for the approver queue.
+ */
+
+import { SPVRequest } from '../types/index';
+
+export const spvRequests: SPVRequest[] = [
+  {
+    id: 'req-001',
+    spvName: 'BREP X SPV 3 LLC',
+    spvType: 'Co-Investment Vehicle',
+    jurisdiction: 'Delaware',
+    formationDate: '2025-02-01',
+    managingEntity: 'CITCO Fund Services',
+    fundAssociation: 'Blackstone Real Estate Partners X',
+    purposeDescription: 'New co-investment vehicle for BREP X logistics portfolio expansion into Asia-Pacific markets.',
+    requestedBy: 'Sarah Mitchell',
+    requestDate: '2025-01-10',
+    status: 'Pending Approval',
+  },
+  {
+    id: 'req-002',
+    spvName: 'BCP VIII Holdings 2 Ltd',
+    spvType: 'Feeder Fund',
+    jurisdiction: 'British Virgin Islands',
+    formationDate: '2025-03-15',
+    managingEntity: 'CITCO Fund Services',
+    fundAssociation: 'Blackstone Capital Partners VIII',
+    purposeDescription: 'Secondary offshore feeder fund to accommodate new European institutional investors in BCP VIII.',
+    requestedBy: 'James Chen',
+    requestDate: '2025-01-15',
+    status: 'Pending Approval',
+  },
+  {
+    id: 'req-003',
+    spvName: 'BxCredit III SPV 2 LLC',
+    spvType: 'Holding Company',
+    jurisdiction: 'Luxembourg',
+    formationDate: '2025-04-01',
+    managingEntity: 'CITCO Fund Services',
+    fundAssociation: 'Blackstone Credit Partners III',
+    purposeDescription: 'Luxembourg holding vehicle for European direct lending positions under BxCredit III.',
+    requestedBy: 'Maria Rodriguez',
+    requestDate: '2025-01-20',
+    status: 'Pending Approval',
+  },
+  {
+    id: 'req-004',
+    spvName: 'BREP X Holdings 1 Ltd',
+    spvType: 'Blocker Entity',
+    jurisdiction: 'Cayman Islands',
+    formationDate: '2024-11-01',
+    managingEntity: 'CITCO Fund Services',
+    fundAssociation: 'Blackstone Real Estate Partners X',
+    purposeDescription: 'Offshore blocker entity for sovereign wealth fund investors in BREP X.',
+    requestedBy: 'Sarah Mitchell',
+    requestDate: '2024-10-05',
+    status: 'Approved',
+  },
+  {
+    id: 'req-005',
+    spvName: 'BCP VIII SPV 3 LLC',
+    spvType: 'Holding Company',
+    jurisdiction: 'Delaware',
+    formationDate: '2024-12-01',
+    managingEntity: 'CITCO Fund Services',
+    fundAssociation: 'Blackstone Capital Partners VIII',
+    purposeDescription: 'Additional US holding entity for BCP VIII healthcare sector deals.',
+    requestedBy: 'James Chen',
+    requestDate: '2024-09-28',
+    status: 'Rejected',
+    rejectionReason: 'Insufficient justification for separate entity. Consolidate under existing BCP VIII SPV 1 LLC.',
+  },
+];
